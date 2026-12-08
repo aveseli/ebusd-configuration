@@ -6,7 +6,7 @@ Stand 8. Dezember 2026. Gilt für die untersuchte BWL‑1S mit direktem Heizkrei
 
 | BM‑2-Anzeige | Busquelle | Befund |
 |---|---|---|
-| Außentemperatur aktuell | `cc0c00`; `broadcast/sollw.aussentemp`; BM‑2 `30→fe/0301`, erstes signiertes Wort `/10` | Belegt. Der alte MQTT-Name `bwl/aussentemperatur_gemittelt` ist historisch falsch, bleibt aus Kompatibilitätsgründen bestehen. Am 8.12. um 22:36:32, 22:37:31, 22:38:35 CET: −0,1 → −0,2 → −0,1 °C, Broadcast jeweils ebenfalls auf dem entsprechenden Wert. |
+| Außentemperatur aktuell | `cc0c00`; `broadcast/sollw.aussentemp`; BM‑2 `30→fe/0301`, erstes signiertes Wort `/10` | Belegt. Der MQTT-Name `bwl/aussentemperatur_gemittelt` ist historisch falsch, bleibt aus Kompatibilitätsgründen bestehen. Das JSON-Feld heißt seit 25.1 `Aussentemperatur_gemittelt`. Am 8.12. um 22:36:32, 22:37:31, 22:38:35 CET: −0,1 → −0,2 → −0,1 °C, Broadcast jeweils ebenfalls auf dem entsprechenden Wert. |
 | Außentemperatur gemittelt | BM‑2 `35/5022/4bc327` (TN 10179), `SIN/10`; `bm2/aussentemperatur_gemittelt_kandidat.wert` | Einmalig um 22:36:41 CET gelesen: 0,0 °C, am BM‑2 ebenfalls 0,0 °C; aktuell separat ca. −0,1 °C. Keine Dauerabfrage. Referenzziel `85` nicht auf diese Anlage übernehmen. |
 | Kessel-Ist / Kessel-Soll | `cc0d00` / `cc0200` | Belegt: 36,0 / 35,5 °C. Kessel-Soll im Heizbetrieb z. B. 35,5 °C, im Standby-Test 5,0 °C, bei WW zeitweise fehlend. |
 | Rücklauf-Ist / Rücklauf-Soll | `cc1600` / `cc312a` (roh, `SIN/10`) | Belegt: 30,1 / 30,5 °C; 305→50→305 bei Standby und Rückkehr. Bei WW `0x8000` ↔ `--.-`, also kein Sollwert. |
