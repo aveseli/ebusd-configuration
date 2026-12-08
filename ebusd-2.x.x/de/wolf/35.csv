@@ -1,0 +1,31 @@
+# type (r;w;u),circuit,name,comment,QQ,ZZ,PBSB,ID,field1,part (m;s),type,divider / values,unit,comment,field2,part (m;s),type,divider / values,unit,comment
+# BM-2 Lüftung: ausschließlich Lesedefinitionen, kein Polling. Quelle: stepper-ghost/Wolf-cbg2-ebus-, ext_bm2.csv.
+# Grundprogramm: 1=Auto, 2=Reduziert und 3=Normal (am installierten BM-2 bestätigt), 4 in der Referenz als Feuchteschutz.
+r,bm2,programmwahl_lueftung,Programmwahl Lüftung,,35,5022,478f27,wert,,SIN,,,TN 10127
+r,bm2,lueftungsanforderung,Lüftungsanforderung,,35,5022,83c427,wert,,SIN,,,TN 10180
+# Zeitweise Intensivlüftung
+r,bm2,intensivlueftung_zeitweise_aktiv,Zeitweise Intensivlüftung,,35,5022,cfb627,wert,,SIN,,,TN 10166
+r,bm2,intensivlueftung_ende_uhrzeit,Intensivlüftung Ende Uhrzeit,,35,5022,93b727,minute,,UCH,,,Minute,stunde,,UCH,,,Stunde
+r,bm2,intensivlueftung_ende_datum,Intensivlüftung Ende Datum,,35,5022,03b827,wert,,UIN,,,TN 10168
+r,bm2,intensivlueftung_start_uhrzeit,Intensivlüftung Start Uhrzeit,,35,5022,5fb927,minute,,UCH,,,Minute,stunde,,UCH,,,Stunde
+r,bm2,intensivlueftung_start_datum,Intensivlüftung Start Datum,,35,5022,bbba27,wert,,UIN,,,TN 10170
+# Zeitweiser Feuchteschutz
+r,bm2,feuchteschutz_zeitweise_aktiv,Zeitweiser Feuchteschutz,,35,5022,e7bb27,wert,,SIN,,,TN 10171
+r,bm2,feuchteschutz_ende_uhrzeit,Feuchteschutz Ende Uhrzeit,,35,5022,2fbc27,minute,,UCH,,,Minute,stunde,,UCH,,,Stunde
+r,bm2,feuchteschutz_ende_datum,Feuchteschutz Ende Datum,,35,5022,73bd27,wert,,UIN,,,TN 10173
+r,bm2,feuchteschutz_start_uhrzeit,Feuchteschutz Start Uhrzeit,,35,5022,97be27,minute,,UCH,,,Minute,stunde,,UCH,,,Stunde
+r,bm2,feuchteschutz_start_datum,Feuchteschutz Start Datum,,35,5022,cbbf27,wert,,UIN,,,TN 10175
+
+# Append to the twelve existing read definitions, not a standalone device config.
+# Write access only with the bm2ha access level. All register numbers are fixed.
+r,bm2,uhr_datum,BM-2 Datum,,35,5022,5bb027,wert,,UIN,,,TN 10160
+r,bm2,uhr_zeit,BM-2 Uhrzeit,,35,5022,07b127,wert,,UIN,,,TN 10161
+w,bm2#bm2ha,automatikbetrieb_setzen,Automatikbetrieb,,35,5023,208f27,wert,m,HEX:2,=0100,,TN 10127
+w,bm2#bm2ha,reduzierte_lueftung_setzen,Reduzierte Lüftung,,35,5023,c48f27,wert,m,HEX:2,=0200,,TN 10127
+w,bm2#bm2ha,nennlueftung_setzen,Nennlüftung,,35,5023,988f27,wert,m,HEX:2,=0300,,TN 10127
+w,bm2#bm2ha,intensiv_aktivieren,Intensiv aktivieren,,35,5023,b4b627,wert,m,HEX:2,=0100,,TN 10166
+w,bm2#bm2ha,feuchteschutz_aktivieren,Feuchteschutz aktivieren,,35,5023,dcbb27,wert,m,HEX:2,=0100,,TN 10171
+w,bm2#bm2ha,zeitmodus_ende_setzen,Zeitmodus Ende (vier feste Endfelder),,35,5023,,crc,m,HEX:1,,,,tn,m,UIN,10167=IntensivZeit;10168=IntensivDatum;10172=FeuchteZeit;10173=FeuchteDatum,,,wert,m,UIN,,,
+
+# BM-2: einzelner Lese-Kandidat fuer den AT-Mittelwert, kein Polling.
+r,bm2,aussentemperatur_gemittelt_kandidat,Außentemperatur gemittelt (Kandidat),,35,5022,4bc327,wert,,SIN,10,°C,TN 10179
