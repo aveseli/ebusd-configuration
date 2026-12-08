@@ -5,6 +5,8 @@ This repository serves vendor specific configuration files for ebusd:
 
 > https://github.com/john30/ebusd
 
+Fork notes (German): [Wolf BWL‑1S, BM‑2 and CWL — verified configuration and findings](docs/wolf-anlage.md).
+
 
 **WARNING**: There is absolutely no warranty at all for using any of the files
 provided here and you should definitely know what you're doing.
