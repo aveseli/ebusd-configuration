@@ -68,6 +68,8 @@ r,bwl,roh_3008502203cc5b30,3008502203cc5b30,,08,5022,cc5b30,roh_3008502203cc5b30
 r,bwl,roh_3008502203cc6a30,3008502203cc6a30,,08,5022,cc6a30,roh_3008502203cc6a30,,UIN,,Grad Celcius,3008502203cc6a30,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 r,bwl,energiemenge_heizen,Thermische Energiemenge Heizen,,08,5022,cc6f30:2;cc7030:2,energiemenge_heizen,,ULG,,kWh,energiemenge_heizen,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 r,bwl,roh_3008502203cc7930,3008502203cc7930,,08,5022,cc7930,roh_3008502203cc7930,,UIN,,Grad Celcius,3008502203cc7930,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,bwl,nachtbetrieb,Nachtbetrieb,,08,5022,cc792a,wert,,UIN,,,Status Nachtbetrieb
+r,bwl,elektroheizung_anforderung_kandidat,E-Heizung Anforderung (ungeprüft),,08,5022,cc7330,wert,,UIN,,,Rohwert keine Leistung
 r,bwl,energiemenge_ww,Thermische Energiemenge Warmwasser,,08,5022,cc7a30:2;cc7b30:2,energiemenge_ww,,ULG,,kWh,energiemenge_ww,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 r,bwl,kuehlfreigabe_aussentemperatur,Kuehlfreigabe Aussentemperatur,,08,5022,cc142f,kuehlfreigabe_aussentemperatur,,SIN,10,°C,WP053,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 r,bwl,aktive_kuehlung_freigabe,Aktive Kuehlung Freigabe,,08,5022,cc192f,aktive_kuehlung_freigabe,,UIN,,,WP058,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -39,8 +39,10 @@ HA-Energiedashboard: elektrische **Schätzung** per nativem Integral aus `sensor
 | Verdichterstatus | `cc6830` | 3 Standby, 4 Vorspülen, 5 Regelbetrieb, 8 Sperrzeit beobachtet. Code 5 allein heißt nicht, dass der Verdichter dreht. |
 | Verdichter läuft (Statuswort) | `cc7930`, Bit 6 (LSB = Bit 0) | 398 von 402 Zeitpaaren (≤12 s) stimmen mit Frequenz >0 Hz überein. Frequenz daneben anzeigen, nicht mit Betriebsart gleichsetzen. |
 | 3WUV Heizung/Warmwasser | `cc7930`, Bit 2 | **0 = HZ, 1 = WW** am Display in beiden Richtungen belegt. Rund 22:09 Rohwort 67/HZ; 22:11:44 71/WW nach 1× Warmwasser; 22:16:50 3/HZ beim Übergang zum Abtauen und 0 Hz; danach 67/HZ bei wieder laufendem Verdichter; 22:22:26 wieder 71/WW. Belegt die BM‑2-Anzeige, keine unabhängige physische Stellungsprüfung. |
-| HKP / ZHP | `cc7930` als Kandidat, Bit 0 für HKP nur Modellreferenz | Beide Ein beim Heizen und bei WW; HKP auch nach Rückschaltung Ein. Kein differenzierender Aus-Zustand. |
-| 3WUV HZ/Kühlung / A1 / E-Heizung Ein/Aus | offen | Zweites Ventil HZ beim Heizen und Abtauen; A1 Aus (WP003 keine); E-Heizung Aus. Keine bitgenaue Zuordnung. |
+| Nachtbetrieb | `cc792a` | 0 = Aus, 1 = Ein. 13 Wechsel passend zum BM‑2-Zeitfenster; nicht mit der Leistungsbegrenzung verwechseln. |
+| Zubringerpumpe (ZHP) | `cc7930`, Bit 1 | Abgeleiteter Zustand: 7.616/7.616 Paare mit ≤12 s Abstand passend zu Durchfluss >0, darunter neun Nullpaare in zwei Aussetzern. Kein unabhängig gemessener Pumpenlauf. Bit 0 (HKP?) bleibt offen. |
+| E-Heizung aktiv | `cc7930`, Bit 5 | Abgeleiteter Zustand: bei einer WW-Ladung Wechsel 71→103 zusammen mit 1,1→7,3 kW elektrischer Aufnahme. Nicht am Ausgang selbst geprüft. `cc7330` war schon vorher 100 statt 0; mögliche Anforderung, keine gemessene Leistung. |
+| 3WUV HZ/Kühlung / A1 | offen | Zweites Ventil HZ beim Heizen und Abtauen; A1 Aus (WP003 keine). Keine bitgenaue Zuordnung. |
 | Status E-Heizung / ZWE | `cc6930` / `cc6a30` | E-Heizung 11 = AT-Abschaltung und 3 = Standby (bei WW direkt bestätigt); ZWE 1 = Deaktiviert. Das sind keine Schaltzustände. |
 | Status PV / Eingang E1 | `cc3f2a` / `cc1627` | PV 1 = Normalbetrieb. E1 geschlossen ↔ Rohwert 2000 (`0x07d0`), Altdekodierung 200,0; keine Temperatur. Offen noch nicht bestätigt. |
 | Softwarestand Heizgerät | `cc9a01` `/100` | 210 → 2.10. Separat von eBUS-Scan-Version 4001. |
